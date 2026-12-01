@@ -67,6 +67,8 @@ BuildArch:      noarch
 
 BuildRequires:  gem-tornado20-linux = 2.0.2-1%{?dist}
 BuildRequires:  gem-epics3134gem7 = 3.13.4-1%{?dist}
+# db/ links gemini.dbd + gemini.Support from GEM8.4 (production record support)
+BuildRequires:  gem-epics3134gem84 = 3.13.4-1%{?dist}
 BuildRequires:  gem7-slalib-%{slalib_ver}-devel = %{slalib_nvr}
 BuildRequires:  gem7-timelib-%{timelib_ver}-devel = %{timelib_nvr}
 BuildRequires:  gem7-astlib-%{astlib_ver}-devel = %{astlib_nvr}
@@ -108,7 +110,7 @@ databases, the DSP images and the detector parameter files.
 
 %package devel
 Summary:        Build environment for hrwfs development images
-Requires:       gem-tornado20-linux, gem-epics3134gem7
+Requires:       gem-tornado20-linux, gem-epics3134gem7, gem-epics3134gem84
 Requires:       gem7-slalib-%{slalib_ver}-devel, gem7-timelib-%{timelib_ver}-devel
 Requires:       gem7-astlib-%{astlib_ver}-devel, gem7-cfitsio-%{cfitsio_ver}-devel
 Requires:       hrwfs-dhs-vxlibs
