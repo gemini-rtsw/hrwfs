@@ -37,5 +37,17 @@ for f in data/hrwfsTop.db data/hrwfsSadTop.db dbd/gemini.dbd; do
     [ -f "$f" ] || fail "$f missing"
 done
 
+# Record support must be production's GEM8.4 pair, byte for byte (the same
+# files PWFS ships). A GEM7 build loads and boots but logs "Cannot find field
+# TOUT" on every apply record, and the TCC times out on every command
+# (REL-5047, 2026-11-30). Production md5s from MK-V3-8-5, 2020-12-14.
+want_md5() {
+    local got
+    got=$(md5sum "$1" 2>/dev/null | cut -d' ' -f1)
+    [ "$got" = "$2" ] || fail "$1 md5 ${got:-missing}, expected $2 (production GEM8.4 record support)"
+}
+want_md5 dbd/gemini.dbd            d2dd08d4919b6b776e9a3155381d7c6c
+want_md5 bin/ppc604/gemini.Support 9d7b031a76f90d38ce3f958d1f727d88
+
 [ $rc -eq 0 ] && echo "check-build: OK"
 exit $rc

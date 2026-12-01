@@ -19,6 +19,15 @@
 include ../.applTop
 include $(APPLIC_TOP)/config/CONFIG
 
+# Record support comes from GEM8.4, not GEM7. Production hrwfs boots the GEM7
+# base but loads GEM8.4's gemini.dbd and gemini.Support, byte-identical to
+# PWFS's: GEM7's apply record has no TOUT/STTE and predates the Channel Access
+# / client-id fixes the TCC (ocswish) relies on. Built from GEM7, the TCC
+# timed out on every command (REL-5047, 2026-11-30). Set after config/CONFIG,
+# which assigns EPICS_BASE (GEM7) itself, so this directory alone links from
+# GEM8.4 exactly as pwfs/db does; src/ and the rest stay on GEM7.
+EPICS_BASE := /usr/software/dev/packages/epics/epics3.13.4GEM8.4/base
+
 DBFILES = $(strip   $(wildcard $(EPICS_BASE)/templates/makeBaseApp/top/exampleApp/src/base.dbd) \
 		    $(wildcard $(EPICS_BASE)/dbd/geminiRec.dbd)         \
 		    $(wildcard $(EPICS_BASE)/dbd/geminiBancommDev.dbd)  \
