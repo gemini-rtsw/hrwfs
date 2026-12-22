@@ -48,8 +48,9 @@ want_md5() {
 }
 want_md5 dbd/gemini.dbd            d2dd08d4919b6b776e9a3155381d7c6c
 # gemini.Support differs from production (9d7b031a76f90d38ce3f958d1f727d88)
-# by the one byte of the REL-2293 New Year fix in db/Makefile.Vx.
-want_md5 bin/ppc604/gemini.Support d45f2e6bff3d4934e10e2a40d039ac69
+# only in drvBc635.o, which REL-2293 builds from source in db/ (see
+# db/Makefile.Vx); every other object is GEM8.4's, unchanged.
+want_md5 bin/ppc604/gemini.Support ae764252134af309d94700f9ab476eeb
 
 [ $rc -eq 0 ] && echo "check-build: OK"
 exit $rc
