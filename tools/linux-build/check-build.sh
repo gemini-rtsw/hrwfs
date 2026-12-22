@@ -47,7 +47,9 @@ want_md5() {
     [ "$got" = "$2" ] || fail "$1 md5 ${got:-missing}, expected $2 (production GEM8.4 record support)"
 }
 want_md5 dbd/gemini.dbd            d2dd08d4919b6b776e9a3155381d7c6c
-want_md5 bin/ppc604/gemini.Support 9d7b031a76f90d38ce3f958d1f727d88
+# gemini.Support differs from production (9d7b031a76f90d38ce3f958d1f727d88)
+# by the one byte of the REL-2293 New Year fix in db/Makefile.Vx.
+want_md5 bin/ppc604/gemini.Support d45f2e6bff3d4934e10e2a40d039ac69
 
 [ $rc -eq 0 ] && echo "check-build: OK"
 exit $rc
