@@ -47,7 +47,10 @@ want_md5() {
     [ "$got" = "$2" ] || fail "$1 md5 ${got:-missing}, expected $2 (production GEM8.4 record support)"
 }
 want_md5 dbd/gemini.dbd            d2dd08d4919b6b776e9a3155381d7c6c
-want_md5 bin/ppc604/gemini.Support 9d7b031a76f90d38ce3f958d1f727d88
+# gemini.Support differs from production (9d7b031a76f90d38ce3f958d1f727d88)
+# only in drvBc635.o, which REL-2293 builds from source in db/ (see
+# db/Makefile.Vx); every other object is GEM8.4's, unchanged.
+want_md5 bin/ppc604/gemini.Support ae764252134af309d94700f9ab476eeb
 
 [ $rc -eq 0 ] && echo "check-build: OK"
 exit $rc

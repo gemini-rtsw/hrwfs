@@ -12,7 +12,7 @@ O.*/
 .applTop
 Distfile
 UAE.dist
-resource.def
+/resource.def
 cad.rc
 local.vws.bak
 /local.vws
